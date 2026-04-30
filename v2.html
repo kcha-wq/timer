@@ -72,7 +72,7 @@
             margin-bottom: 10px;
         }
         .turn-time { 
-            font-size: 3.5em; /* 放大字體 */
+            font-size: 3.5em; /* 超大字體 */
             font-weight: bold; 
             color: #5cb85c; 
             font-family: monospace;
@@ -101,8 +101,10 @@
             transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
             border: 3px solid transparent;
         }
-        .team-card h2 { margin: 0 0 10px 0; font-size: 1.5em; }
-        .team-card .time { font-size: 2.5em; font-weight: bold; font-family: monospace; }
+        .team-card h2 { margin: 0 0 5px 0; font-size: 1.5em; }
+        
+        /* 這裡把總時間的字體縮小了 50% (從 2.5em 變成 1.25em) */
+        .team-card .time { font-size: 1.25em; font-weight: bold; font-family: monospace; }
         
         /* 啟動中隊伍的樣式 */
         .active-team {
@@ -231,13 +233,13 @@
         }
 
         function playCountdownBeep() {
-            playTone(1000, 'sine', 0.1, 0.1); // 短促的滴聲
+            playTone(1000, 'sine', 0.1, 0.1); 
         }
 
         function startCountdownAlarm() {
             if (!soundEnabled || countdownAlarmInterval) return;
-            playCountdownBeep(); // 立即響一聲
-            countdownAlarmInterval = setInterval(playCountdownBeep, 1000); // 每 1 秒響一次
+            playCountdownBeep(); 
+            countdownAlarmInterval = setInterval(playCountdownBeep, 1000); 
         }
 
         function stopCountdownAlarm() {
@@ -248,13 +250,13 @@
         }
 
         function playWarningBeep() {
-            playTone(300, 'square', 0.2, 0.15); // 單次短促的低頻嗶聲
+            playTone(300, 'square', 0.2, 0.15); 
         }
 
         function startWarningAlarm() {
             if (!soundEnabled || warningAlarmInterval) return;
             playWarningBeep(); 
-            warningAlarmInterval = setInterval(playWarningBeep, 500); // 每 0.5 秒響一次
+            warningAlarmInterval = setInterval(playWarningBeep, 500); 
         }
 
         function stopWarningAlarm() {
@@ -276,7 +278,6 @@
                 btn.style.backgroundColor = "#17a2b8";
                 initAudio();
                 
-                // 重設標記，這樣下次畫面更新時會自動判斷是否需要重新播放音效
                 warningPlayed = false;
                 fiveSecWarningStarted = false;
             } else {
@@ -286,9 +287,9 @@
                 stopCountdownAlarm();
             }
         }
-        // -----------------------------
 
-        let initialTimeMs = 300 * 1000; // 預設 5分鐘 = 300,000毫秒
+        // --- 預設改回 10 分鐘 ---
+        let initialTimeMs = 600 * 1000; 
         let turnLimitTimeMs = 20 * 1000; 
         
         let teamTimes = [initialTimeMs, initialTimeMs, initialTimeMs, initialTimeMs];
@@ -299,12 +300,11 @@
         let timerInterval = null;
         let lastTickTime = 0;
         
-        // 狀態標記
         let warningPlayed = false;
         let fiveSecWarningStarted = false;
 
         function applyConfig() {
-            const totalMinutes = parseFloat(document.getElementById('config-total-time').value) || 5;
+            const totalMinutes = parseFloat(document.getElementById('config-total-time').value) || 10;
             const limitSeconds = parseFloat(document.getElementById('config-turn-time').value) || 20;
             
             initialTimeMs = totalMinutes * 60 * 1000;
@@ -332,7 +332,6 @@
             const remainingTurnTimeMs = turnLimitTimeMs - currentTurnTimeMs;
             const isOvertime = currentTurnTimeMs >= turnLimitTimeMs;
 
-            // 觸發倒數 5 秒警告音 (持續直到時間結束)
             if (remainingTurnTimeMs <= 5000 && remainingTurnTimeMs > 0) {
                 if (!fiveSecWarningStarted && isRunning) {
                     startCountdownAlarm();
@@ -340,10 +339,9 @@
                 }
             }
 
-            // 觸發連續單步逾時警告音
             if (isOvertime) {
                 if (!warningPlayed && isRunning) {
-                    stopCountdownAlarm(); // 確保逾時後停止前面的倒數音
+                    stopCountdownAlarm(); 
                     startWarningAlarm();
                     warningPlayed = true;
                 }
@@ -372,7 +370,6 @@
                 }
             }
 
-            // 更新放大的當前步數 UI
             const turnDisplay = document.getElementById('turn-time-display');
             const statusDisplay = document.getElementById('turn-status-display');
             
@@ -388,7 +385,7 @@
                 statusDisplay.innerText = `⚠️ 即將逾時`;
             } else {
                 turnDisplay.style.color = '#5cb85c'; 
-                statusDisplay.innerText = `\u00A0`; // 使用空白字元以保持高度
+                statusDisplay.innerText = `\u00A0`; 
             }
         }
 
@@ -473,7 +470,6 @@
             updateDisplay();
         }
 
-        // 初始化顯示
         updateDisplay();
     </script>
 </body>
